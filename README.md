@@ -1,3 +1,11 @@
+# About this fork
+
+This is my fork of [hiAndrewQuinn/tsk](https://github.com/hiAndrewQuinn/tsk), a Finnish and English pocket dictionary. The original terminal app, word data and documentation below are by Andrew Quinn. Word data comes from Wiktionary, CC BY-SA.
+
+What I added in this fork is a web version in the `web` folder: a phone friendly static page with search both ways, saved words, recent searches and flip card review, covering 178,313 entries. See [web/README.md](web/README.md) for how it works and how to run it.
+
+---
+
 # tsk - Taskusanakirja
 
 A tiny, fast, and portable Finnish-English dictionary that searches as you type.
