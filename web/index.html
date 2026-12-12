@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tsk web dictionary</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>tsk <span>web dictionary</span></h1>
+    <p class="sub">Finnish and English, search as you type.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button id="tab-fi" class="tab active" type="button">Finnish to English</button>
+    <button id="tab-en" class="tab" type="button">English to Finnish</button>
+  </div>
+
+  <label class="searchbox">
+    <span class="sr">Search</span>
+    <input id="q" type="search" autocomplete="off" autocapitalize="none" placeholder="Try kissa or työpaikka">
+  </label>
+  <div class="keys">
+    <button type="button" data-key="ä">ä</button>
+    <button type="button" data-key="ö">ö</button>
+    <button type="button" data-key="å">å</button>
+  </div>
+  <p id="status" class="status">Loading dictionary data. The compressed data file is about 3 MB, so the first load can take a moment.</p>
+
+  <section id="results" aria-live="polite"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Saved words</h2>
+      <button id="review-btn" type="button">Review</button>
+    </div>
+    <div id="saved" class="chips"></div>
+    <div id="review" class="review hidden">
+      <button id="card" class="card" type="button"></button>
+      <div class="row">
+        <button id="prev" type="button">Previous</button>
+        <span id="card-count"></span>
+        <button id="next" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Recent searches</h2>
+    <div id="recent" class="chips"></div>
+  </section>
+
+  <footer>
+    <p>Coverage: 122,700 base form entries up to 12 letters, generated from glosses.jsonl in this repo. Inflected forms, proper names, phrases and longer words are left out in this web version. If you type a form like kissaa, the app suggests a close base form when it can.</p>
+    <p>Word data comes from Wiktionary through the tsk project by Andrew Quinn. Data licence: CC BY-SA 3.0. Original project: hiAndrewQuinn/tsk.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
