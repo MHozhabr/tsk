@@ -13,11 +13,11 @@ A small static web version of the tsk Finnish and English dictionary. It runs in
 
 ## Data
 
-`data.json.gz.b64` is generated from `glosses.jsonl` in the root of this repo. It is compact JSON, gzip compressed, then base64 encoded as plain text so it can be pushed and served as a static file. The browser decodes it on load. This web version keeps 122,700 base form entries up to 12 letters. Inflected forms, proper names, phrases and longer words are left out, mainly to keep the download size sane. The encoded file is about 3 MB.
+`data.json.gz.b64` is generated from `glosses.jsonl` in the root of this repo. It is compact JSON, gzip compressed, then base64 encoded as plain text so it can be pushed and served as a static file. The browser decodes it on load. This web version keeps 178,313 entries of any length, up to 47 letters. The earlier 12 letter limit was a size and speed tradeoff, not a data limit. Removing it grew the encoded file from about 3 MB to about 4.1 MB, which still loads fine as one static file, so no sharding was needed. Proper names and phrases are left out. For words longer than 12 letters, meanings that only describe an inflected form are left out too, so long compounds show their base form meaning.
 
 Word data comes from Wiktionary through the tsk project by Andrew Quinn, original repo hiAndrewQuinn/tsk. Data licence: CC BY-SA 3.0. Keep the attribution in the page footer if you reuse the data.
 
-To regenerate the data, filter `glosses.jsonl` to lowercase single words up to 12 letters, drop proper names and phrases, drop meanings that only describe an inflected form, keep up to three meanings per entry, then write compact JSON rows of word, part of speech and meanings, gzip the JSON, and base64 encode the result into `data.json.gz.b64`.
+To regenerate the data, run `python3 web/build_data.py` from the repo root. It filters `glosses.jsonl` as described above, keeps up to three meanings per entry, then writes compact JSON rows of word, part of speech and meanings, gzip compressed and base64 encoded into `data.json.gz.b64`.
 
 ## Run locally
 
